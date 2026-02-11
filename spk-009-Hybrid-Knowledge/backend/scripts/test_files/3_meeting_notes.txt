@@ -1,0 +1,19 @@
+Meeting Notes — Sprint Retrospective
+Date: Feb 5, 2026
+Attendees: Sarah, Michael, Priya, David
+
+What went well:
+- Shipped the new dashboard ahead of schedule
+- Bug count down 30% from last sprint
+- Customer feedback on search was positive
+
+What could improve:
+- Deploy pipeline took 45 min avg
+- Code reviews taking too long
+- Need better test coverage on auth module
+
+Action items:
+- David to look into CI parallelization
+- Sarah to set up review rotation
+- Michael to add integration tests for auth
+- Follow up next sprint on deploy times

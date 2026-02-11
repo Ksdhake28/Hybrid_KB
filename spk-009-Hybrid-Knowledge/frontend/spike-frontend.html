@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIKE.009 // Knowledge Injection Pipeline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #151515;
+            --bg-tertiary: #1a1a1a;
+            --accent-primary: #00ff41;
+            --accent-secondary: #ff0080;
+            --accent-tertiary: #00d9ff;
+            --text-primary: #e0e0e0;
+            --text-secondary: #888888;
+            --border-color: #2a2a2a;
+            --success: #00ff41;
+            --warning: #ffa500;
+            --error: #ff0055;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scanline effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.3;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            border: 2px solid var(--accent-primary);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-primary);
+            animation: scanline 3s linear infinite;
+        }
+
+        @keyframes scanline {
+            to {
+                left: 100%;
+            }
+        }
+
+        .header-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            letter-spacing: 0.1em;
+            color: var(--accent-primary);
+            text-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 0;
+            margin-bottom: 2rem;
+            border: 2px solid var(--border-color);
+            background: var(--bg-secondary);
+            animation: fadeIn 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            position: relative;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .tab-button:last-child {
+            border-right: none;
+        }
+
+        .tab-button:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .tab-button.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-primary);
+        }
+
+        /* Content Sections */
+        .tab-content {
+            display: none;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+        }
+
+        .card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-tertiary);
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .card-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* File Upload Zone */
+        .upload-zone {
+            border: 3px dashed var(--border-color);
+            padding: 3rem;
+            text-align: center;
+            background: var(--bg-tertiary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-secondary);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--accent-secondary);
+            background: rgba(255, 0, 128, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-subtext {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 2.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: 2px solid;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent-primary);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: var(--accent-tertiary);
+            color: var(--accent-tertiary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-tertiary);
+            color: var(--bg-primary);
+        }
+
+        /* Strategy Comparison Grid */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .strategy-card {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .strategy-card:hover::before {
+            opacity: 1;
+        }
+
+        .strategy-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+
+        .strategy-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .metric-value {
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-top: 2rem;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-tertiary));
+            width: 0;
+            transition: width 1s ease-out;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Console/Log Output */
+        .console {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .console-line {
+            margin-bottom: 0.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .console-timestamp {
+            color: var(--text-secondary);
+            min-width: 80px;
+        }
+
+        .console-message {
+            color: var(--text-primary);
+        }
+
+        .console-message.success {
+            color: var(--success);
+        }
+
+        .console-message.error {
+            color: var(--error);
+        }
+
+        .console-message.warning {
+            color: var(--warning);
+        }
+
+        /* File List */
+        .file-list {
+            list-style: none;
+        }
+
+        .file-item {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .file-item:hover {
+            border-color: var(--accent-primary);
+            transform: translateX(5px);
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .file-icon {
+            font-size: 1.5rem;
+        }
+
+        .file-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .file-name {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .file-meta {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* Tags */
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            padding: 0.4rem 1rem;
+            background: transparent;
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.5rem;
+            }
+
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-nav {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hidden file input */
+        .hidden-input {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <p class="header-subtitle">ElevenLabs Hybrid Knowledge Pipeline</p>
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-dot"></span>
+                    <span>SYSTEM ONLINE</span>
+                </div>
+                <div class="status-item">
+                    <span>STATUS: <strong style="color: var(--warning)">PROPOSED</strong></span>
+                </div>
+                <div class="status-item">
+                    <span>BACKEND: <strong id="backend-status">CHECKING...</strong></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-button active" data-tab="upload">01_UPLOAD</button>
+            <button class="tab-button" data-tab="configure">02_CONFIGURE</button>
+            <button class="tab-button" data-tab="benchmark">03_BENCHMARK</button>
+            <button class="tab-button" data-tab="results">04_RESULTS</button>
+        </nav>
+
+        <!-- Tab Contents -->
+        <div id="upload-tab" class="tab-content active">
+            <div class="card">
+                <h2 class="card-title">File Ingestion Pipeline</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    Upload documents to test different knowledge injection strategies. The system will analyze and route data based on your configuration.
+                </p>
+
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">Drop files here or click to browse</div>
+                    <div class="upload-subtext">Supports: PDF, TXT, MD, DOCX, JSON</div>
+                    <input type="file" id="fileInput" class="hidden-input" multiple accept=".pdf,.txt,.md,.docx,.json">
+                </div>
+
+                <div id="fileListContainer" style="margin-top: 2rem; display: none;">
+                    <label class="card-label">Uploaded Files</label>
+                    <ul class="file-list" id="fileList"></ul>
+                </div>
+
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" id="processBtn" disabled>
+                        <span>Process Files</span>
+                    </button>
+                    <button class="btn btn-secondary" id="clearBtn" disabled>
+                        <span>Clear All</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Processing Console</h2>
+                <div class="console" id="console">
+                    <div class="console-line">
+                        <span class="console-timestamp">[00:00:00]</span>
+                        <span class="console-message">System initialized. Awaiting file upload...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="configure-tab" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">Knowledge Routing Configuration</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    Define heuristics for routing data between System Prompt injection and RAG storage.
+                </p>
+
+                <form id="configForm">
+                    <div class="form-group">
+                        <label class="form-label">Storage Strategy</label>
+                        <select class="form-select" id="storageStrategy">
+                            <option value="native">Native ElevenLabs KB Only</option>
+                            <option value="custom">Custom Vector Store Only</option>
+                            <option value="hybrid" selected>Hybrid (Prompt + Storage)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Vector Database (Custom/Hybrid)</label>
+                        <select class="form-select" id="vectorDb">
+                            <option value="pinecone">Pinecone</option>
+                            <option value="qdrant">Qdrant</option>
+                            <option value="weaviate">Weaviate</option>
+                            <option value="pgvector">PgVector</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Prompt Injection Threshold (Tokens)</label>
+                        <input type="number" class="form-input" id="promptThreshold" value="8000" min="1000" max="50000" step="1000">
+                        <small style="color: var(--text-secondary); display: block; margin-top: 0.5rem;">
+                            Files under this size will be injected directly into System Prompt
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Chunk Size (Characters)</label>
+                        <input type="number" class="form-input" id="chunkSize" value="1000" min="100" max="5000" step="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Chunk Overlap (Characters)</label>
+                        <input type="number" class="form-input" id="chunkOverlap" value="200" min="0" max="1000" step="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Embedding Model</label>
+                        <select class="form-select" id="embeddingModel">
+                            <option value="openai">OpenAI text-embedding-3-large</option>
+                            <option value="cohere">Cohere embed-english-v3.0</option>
+                            <option value="voyage">Voyage AI voyage-2</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Notes / Test Scenario</label>
+                        <textarea class="form-textarea" id="testScenario" placeholder="Describe your test scenario or hypothesis..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span>Save Configuration</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="benchmark-tab" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">Strategy Comparison</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    Run comparative benchmarks across different knowledge injection strategies.
+                </p>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h3>Native RAG</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Uses ElevenLabs Knowledge Base exclusively
+                        </p>
+                        <div class="strategy-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Retrieval Latency</span>
+                                <span class="metric-value" id="native-latency">--ms</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Accuracy Score</span>
+                                <span class="metric-value" id="native-accuracy">--%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Multi-hop Success</span>
+                                <span class="metric-value" id="native-multihop">--%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;" data-strategy="native">
+                            <span>Run Test</span>
+                        </button>
+                    </div>
+
+                    <div class="strategy-card">
+                        <h3>Custom RAG</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Uses external vector database with custom chunking
+                        </p>
+                        <div class="strategy-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Retrieval Latency</span>
+                                <span class="metric-value" id="custom-latency">--ms</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Accuracy Score</span>
+                                <span class="metric-value" id="custom-accuracy">--%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Multi-hop Success</span>
+                                <span class="metric-value" id="custom-multihop">--%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;" data-strategy="custom">
+                            <span>Run Test</span>
+                        </button>
+                    </div>
+
+                    <div class="strategy-card">
+                        <h3>Hybrid Approach</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Combines System Prompt injection with RAG storage
+                        </p>
+                        <div class="strategy-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Retrieval Latency</span>
+                                <span class="metric-value" id="hybrid-latency">--ms</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Accuracy Score</span>
+                                <span class="metric-value" id="hybrid-accuracy">--%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Multi-hop Success</span>
+                                <span class="metric-value" id="hybrid-multihop">--%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;" data-strategy="hybrid">
+                            <span>Run Test</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Test Questions</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    Define test questions to evaluate retrieval quality and accuracy.
+                </p>
+                
+                <div class="form-group">
+                    <label class="form-label">Question</label>
+                    <input type="text" class="form-input" id="testQuestion" placeholder="e.g., What are the three main chunking strategies discussed?">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Expected Answer (Optional)</label>
+                    <textarea class="form-textarea" id="expectedAnswer" placeholder="Provide the expected answer for automatic scoring..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" id="addQuestionBtn">
+                    <span>Add Question</span>
+                </button>
+
+                <div id="questionListContainer" style="margin-top: 2rem; display: none;">
+                    <label class="card-label">Test Questions</label>
+                    <ul class="file-list" id="questionList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-tab" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">Findings & Observations</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Finding Type</label>
+                    <select class="form-select" id="findingType">
+                        <option value="limitation">Native Limitation</option>
+                        <option value="accuracy">Accuracy Win</option>
+                        <option value="latency">Latency Trade-off</option>
+                        <option value="insight">General Insight</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-input" id="findingTitle" placeholder="Brief title for this finding...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-textarea" id="findingDescription" placeholder="Detailed description of what you discovered..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Metrics / Evidence</label>
+                    <textarea class="form-textarea" id="findingMetrics" placeholder="Include specific numbers, performance metrics, or evidence..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" id="addFindingBtn">
+                    <span>Add Finding</span>
+                </button>
+
+                <div id="findingsContainer" style="margin-top: 2rem; display: none;">
+                    <label class="card-label">Documented Findings</label>
+                    <ul class="file-list" id="findingsList"></ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Final Recommendation</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Decision</label>
+                    <select class="form-select" id="decision">
+                        <option value="adopt">✅ Adopt</option>
+                        <option value="iterate">🔁 Iterate</option>
+                        <option value="reject">🚫 Reject</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Recommendation Summary</label>
+                    <textarea class="form-textarea" id="recommendation" placeholder="Provide your final recommendation on the architecture..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Next Steps</label>
+                    <textarea class="form-textarea" id="nextSteps" placeholder="What should happen next?"></textarea>
+                </div>
+
+                <button class="btn btn-primary" id="generateReportBtn">
+                    <span>Generate Spike Report</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration - Update this with your backend URL
+        const API_BASE_URL = 'http://localhost:3000/api';
+
+        // Tab switching
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.dataset.tab;
+                
+                // Update buttons
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Update content
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                document.getElementById(`${tabName}-tab`).classList.add('active');
+            });
+        });
+
+        // File upload handling
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const fileListContainer = document.getElementById('fileListContainer');
+        const processBtn = document.getElementById('processBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const uploadedFiles = [];
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                uploadedFiles.push(file);
+                addFileToList(file);
+            });
+            
+            fileListContainer.style.display = 'block';
+            processBtn.disabled = false;
+            clearBtn.disabled = false;
+            
+            logToConsole(`Added ${files.length} file(s) to upload queue`, 'success');
+        }
+
+        function addFileToList(file) {
+            const li = document.createElement('li');
+            li.className = 'file-item';
+            li.innerHTML = `
+                <div class="file-info">
+                    <span class="file-icon">📄</span>
+                    <div class="file-details">
+                        <span class="file-name">${file.name}</span>
+                        <span class="file-meta">${formatFileSize(file.size)} • ${file.type || 'Unknown type'}</span>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button class="icon-btn" onclick="removeFile('${file.name}')">✕</button>
+                </div>
+            `;
+            fileList.appendChild(li);
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        window.removeFile = function(fileName) {
+            const index = uploadedFiles.findIndex(f => f.name === fileName);
+            if (index > -1) {
+                uploadedFiles.splice(index, 1);
+                fileList.children[index].remove();
+                
+                if (uploadedFiles.length === 0) {
+                    fileListContainer.style.display = 'none';
+                    processBtn.disabled = true;
+                    clearBtn.disabled = true;
+                }
+                
+                logToConsole(`Removed ${fileName}`, 'warning');
+            }
+        };
+
+        clearBtn.addEventListener('click', () => {
+            uploadedFiles.length = 0;
+            fileList.innerHTML = '';
+            fileListContainer.style.display = 'none';
+            processBtn.disabled = true;
+            clearBtn.disabled = true;
+            fileInput.value = '';
+            logToConsole('Cleared all files', 'warning');
+        });
+
+        // Process files
+        processBtn.addEventListener('click', async () => {
+            logToConsole('Starting file processing pipeline...', 'success');
+            processBtn.disabled = true;
+            processBtn.innerHTML = '<span class="loading"></span> <span>Processing...</span>';
+            
+            try {
+                const formData = new FormData();
+                uploadedFiles.forEach(file => {
+                    formData.append('files', file);
+                });
+                
+                // Add configuration
+                const config = {
+                    storageStrategy: document.getElementById('storageStrategy').value,
+                    vectorDb: document.getElementById('vectorDb').value,
+                    promptThreshold: parseInt(document.getElementById('promptThreshold').value),
+                    chunkSize: parseInt(document.getElementById('chunkSize').value),
+                    chunkOverlap: parseInt(document.getElementById('chunkOverlap').value),
+                    embeddingModel: document.getElementById('embeddingModel').value
+                };
+                
+                formData.append('config', JSON.stringify(config));
+                
+                const response = await fetch(`${API_BASE_URL}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    logToConsole(`✓ Processing complete. ${result.processed} files processed.`, 'success');
+                    logToConsole(`Strategy: ${result.strategy}`, 'success');
+                    logToConsole(`Total tokens: ${result.totalTokens}`, 'success');
+                } else {
+                    logToConsole(`✗ Error: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                logToConsole(`✗ Network error: ${error.message}`, 'error');
+            } finally {
+                processBtn.disabled = false;
+                processBtn.innerHTML = '<span>Process Files</span>';
+            }
+        });
+
+        // Configuration form
+        document.getElementById('configForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const config = {
+                storageStrategy: document.getElementById('storageStrategy').value,
+                vectorDb: document.getElementById('vectorDb').value,
+                promptThreshold: parseInt(document.getElementById('promptThreshold').value),
+                chunkSize: parseInt(document.getElementById('chunkSize').value),
+                chunkOverlap: parseInt(document.getElementById('chunkOverlap').value),
+                embeddingModel: document.getElementById('embeddingModel').value,
+                testScenario: document.getElementById('testScenario').value
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/config`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(config)
+                });
+                
+                if (response.ok) {
+                    logToConsole('Configuration saved successfully', 'success');
+                    alert('Configuration saved!');
+                } else {
+                    logToConsole('Failed to save configuration', 'error');
+                }
+            } catch (error) {
+                logToConsole(`Error saving config: ${error.message}`, 'error');
+            }
+        });
+
+        // Benchmark buttons
+        document.querySelectorAll('[data-strategy]').forEach(btn => {
+            btn.addEventListener('click', async function() {
+                const strategy = this.dataset.strategy;
+                logToConsole(`Running benchmark for ${strategy} strategy...`, 'success');
+                
+                this.disabled = true;
+                this.innerHTML = '<span class="loading"></span> <span>Testing...</span>';
+                
+                try {
+                    const response = await fetch(`${API_BASE_URL}/benchmark/${strategy}`, {
+                        method: 'POST'
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        document.getElementById(`${strategy}-latency`).textContent = `${result.latency}ms`;
+                        document.getElementById(`${strategy}-accuracy`).textContent = `${result.accuracy}%`;
+                        document.getElementById(`${strategy}-multihop`).textContent = `${result.multihop}%`;
+                        logToConsole(`✓ ${strategy} benchmark complete`, 'success');
+                    } else {
+                        logToConsole(`✗ Benchmark failed: ${result.error}`, 'error');
+                    }
+                } catch (error) {
+                    logToConsole(`✗ Error: ${error.message}`, 'error');
+                } finally {
+                    this.disabled = false;
+                    this.innerHTML = '<span>Run Test</span>';
+                }
+            });
+        });
+
+        // Console logging
+        function logToConsole(message, type = 'info') {
+            const console = document.getElementById('console');
+            const timestamp = new Date().toLocaleTimeString();
+            const line = document.createElement('div');
+            line.className = 'console-line';
+            line.innerHTML = `
+                <span class="console-timestamp">[${timestamp}]</span>
+                <span class="console-message ${type}">${message}</span>
+            `;
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+        }
+
+        // Test questions
+        const questions = [];
+        document.getElementById('addQuestionBtn').addEventListener('click', () => {
+            const question = document.getElementById('testQuestion').value;
+            const answer = document.getElementById('expectedAnswer').value;
+            
+            if (!question) {
+                alert('Please enter a question');
+                return;
+            }
+            
+            questions.push({ question, answer });
+            
+            const li = document.createElement('li');
+            li.className = 'file-item';
+            li.innerHTML = `
+                <div class="file-info">
+                    <span class="file-icon">❓</span>
+                    <div class="file-details">
+                        <span class="file-name">${question}</span>
+                        <span class="file-meta">${answer ? 'Has expected answer' : 'No expected answer'}</span>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button class="icon-btn" onclick="removeQuestion(${questions.length - 1})">✕</button>
+                </div>
+            `;
+            
+            document.getElementById('questionList').appendChild(li);
+            document.getElementById('questionListContainer').style.display = 'block';
+            
+            document.getElementById('testQuestion').value = '';
+            document.getElementById('expectedAnswer').value = '';
+            
+            logToConsole('Test question added', 'success');
+        });
+
+        window.removeQuestion = function(index) {
+            questions.splice(index, 1);
+            document.getElementById('questionList').children[index].remove();
+            
+            if (questions.length === 0) {
+                document.getElementById('questionListContainer').style.display = 'none';
+            }
+        };
+
+        // Findings
+        const findings = [];
+        document.getElementById('addFindingBtn').addEventListener('click', () => {
+            const finding = {
+                type: document.getElementById('findingType').value,
+                title: document.getElementById('findingTitle').value,
+                description: document.getElementById('findingDescription').value,
+                metrics: document.getElementById('findingMetrics').value
+            };
+            
+            if (!finding.title || !finding.description) {
+                alert('Please fill in title and description');
+                return;
+            }
+            
+            findings.push(finding);
+            
+            const typeColors = {
+                limitation: 'var(--error)',
+                accuracy: 'var(--success)',
+                latency: 'var(--warning)',
+                insight: 'var(--accent-tertiary)'
+            };
+            
+            const li = document.createElement('li');
+            li.className = 'file-item';
+            li.innerHTML = `
+                <div class="file-info">
+                    <span class="file-icon">📊</span>
+                    <div class="file-details">
+                        <span class="file-name">${finding.title}</span>
+                        <span class="file-meta" style="color: ${typeColors[finding.type]}">${finding.type.toUpperCase()}</span>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button class="icon-btn" onclick="removeFinding(${findings.length - 1})">✕</button>
+                </div>
+            `;
+            
+            document.getElementById('findingsList').appendChild(li);
+            document.getElementById('findingsContainer').style.display = 'block';
+            
+            document.getElementById('findingTitle').value = '';
+            document.getElementById('findingDescription').value = '';
+            document.getElementById('findingMetrics').value = '';
+            
+            logToConsole('Finding documented', 'success');
+        });
+
+        window.removeFinding = function(index) {
+            findings.splice(index, 1);
+            document.getElementById('findingsList').children[index].remove();
+            
+            if (findings.length === 0) {
+                document.getElementById('findingsContainer').style.display = 'none';
+            }
+        };
+
+        // Generate report
+        document.getElementById('generateReportBtn').addEventListener('click', async () => {
+            const report = {
+                decision: document.getElementById('decision').value,
+                recommendation: document.getElementById('recommendation').value,
+                nextSteps: document.getElementById('nextSteps').value,
+                findings: findings,
+                questions: questions
+            };
+            
+            if (!report.recommendation) {
+                alert('Please provide a recommendation');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/report`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(report)
+                });
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'SPK-009-Report.md';
+                    a.click();
+                    
+                    logToConsole('✓ Report generated and downloaded', 'success');
+                } else {
+                    logToConsole('✗ Failed to generate report', 'error');
+                }
+            } catch (error) {
+                logToConsole(`✗ Error: ${error.message}`, 'error');
+            }
+        });
+
+        // Check backend status on load
+        async function checkBackendStatus() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                if (response.ok) {
+                    document.getElementById('backend-status').innerHTML = '<strong style="color: var(--success)">CONNECTED</strong>';
+                    logToConsole('Backend connection established', 'success');
+                } else {
+                    throw new Error('Backend not responding');
+                }
+            } catch (error) {
+                document.getElementById('backend-status').innerHTML = '<strong style="color: var(--error)">OFFLINE</strong>';
+                logToConsole('⚠ Backend not connected. Update API_BASE_URL in the script.', 'warning');
+            }
+        }
+
+        checkBackendStatus();
+    </script>
+</body>
+</html>

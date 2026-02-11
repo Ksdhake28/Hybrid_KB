@@ -1,0 +1,16 @@
+EmployeeID,Name,Department,Role,Location,StartDate,Salary,Performance
+E001,Sarah Johnson,Engineering,Staff Engineer,San Francisco,2021-03-15,185000,Exceeds
+E002,Michael Chen,Engineering,Senior Engineer,Austin,2022-07-01,155000,Meets
+E003,Priya Patel,Product,Product Manager,New York,2020-11-20,165000,Exceeds
+E004,James Wilson,Sales,Account Executive,Chicago,2023-01-10,95000,Meets
+E005,Maria Garcia,Marketing,Marketing Director,Los Angeles,2019-06-01,175000,Exceeds
+E006,David Kim,Engineering,Engineering Manager,Seattle,2020-02-14,195000,Exceeds
+E007,Emily Brown,HR,HR Business Partner,San Francisco,2021-09-01,130000,Meets
+E008,Alex Thompson,Finance,Financial Analyst,New York,2022-04-15,115000,Meets
+E009,Lisa Wang,Engineering,Principal Engineer,San Francisco,2018-08-01,220000,Exceeds
+E010,Robert Davis,Sales,Sales Director,Chicago,2019-12-01,185000,Exceeds
+E011,Amanda Lee,Product,Senior PM,Austin,2021-05-20,155000,Meets
+E012,Chris Martinez,Engineering,DevOps Lead,Seattle,2022-01-15,170000,Exceeds
+E013,Jessica Taylor,Legal,General Counsel,New York,2020-03-01,210000,Exceeds
+E014,Ryan O'Brien,Customer Success,CS Manager,Austin,2023-06-01,125000,Meets
+E015,Sophia Nguyen,Design,UX Director,San Francisco,2019-10-15,175000,Exceeds

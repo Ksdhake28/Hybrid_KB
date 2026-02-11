@@ -1,0 +1,369 @@
+[
+  {
+    "ts": "2026-02-02T13:13:06.914Z",
+    "filename": "sample.txt",
+    "size": 87,
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.0849609375,
+        "dense": true,
+        "tabley": false,
+        "withinPromptBudget": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "native": {
+        "stored": 1,
+        "mode": "native-simulated"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-02T13:14:07.537Z",
+    "filename": "sample.txt",
+    "size": 87,
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.0849609375,
+        "dense": true,
+        "tabley": false,
+        "withinPromptBudget": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "native": {
+        "stored": 1,
+        "mode": "native-simulated"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-02T13:16:17.416Z",
+    "filename": "policies.txt",
+    "size": 137,
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.1337890625,
+        "dense": true,
+        "tabley": false,
+        "withinPromptBudget": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "native": {
+        "stored": 1,
+        "mode": "native-simulated"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-02T13:58:20.518Z",
+    "filename": "access_matrix.csv",
+    "size": 244,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 0.23828125,
+        "dense": false,
+        "tabley": true,
+        "withinPromptBudget": true
+      }
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 1
+      }
+    }
+  },
+  {
+    "ts": "2026-02-02T16:52:56.871Z",
+    "filename": "assg_4.txt",
+    "size": 6861,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 6.7001953125,
+        "dense": false,
+        "tabley": true,
+        "withinPromptBudget": true
+      }
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 34
+      }
+    }
+  },
+  {
+    "ts": "2026-02-02T17:35:09.128Z",
+    "filename": "access_matrix.csv",
+    "size": 244,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 0.23828125,
+        "dense": false,
+        "tabley": true,
+        "withinPromptBudget": true
+      }
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 1
+      }
+    }
+  },
+  {
+    "ts": "2026-02-10T14:15:28.128Z",
+    "filename": "CS26S42055262_AdmitCard (1).pdf",
+    "size": 1048576,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 1024,
+        "dense": true,
+        "tabley": true,
+        "withinPromptBudget": false
+      }
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 829
+      }
+    }
+  },
+  {
+    "ts": "2026-02-10T14:15:45.949Z",
+    "filename": "ANALYSIS_SUMMARY.md",
+    "size": 8953,
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 8.7431640625,
+        "dense": true,
+        "tabley": true,
+        "withinPromptBudget": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "custom": {
+        "stored": 65
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T07:17:14.011Z",
+    "filename": "document1_leave_policy.txt",
+    "size": 206,
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.201171875,
+        "dense": true,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "native": {
+        "success": false,
+        "error": "UnprocessableEntityError\nStatus code: 422\nBody: {\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"body\",\n        \"text\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": null\n    }\n  ]\n}"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T10:41:49.046Z",
+    "filename": "test_native.txt",
+    "size": 29,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.0283203125,
+        "dense": false,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "native": {
+        "success": false,
+        "error": "UnprocessableEntityError\nStatus code: 422\nBody: {\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"body\",\n        \"text\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": null\n    }\n  ]\n}"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T10:41:49.421Z",
+    "filename": "test_prompt.txt",
+    "size": 33,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.0322265625,
+        "dense": false,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "native": {
+        "success": false,
+        "error": "UnprocessableEntityError\nStatus code: 422\nBody: {\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"body\",\n        \"text\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": null\n    }\n  ]\n}"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T10:41:49.746Z",
+    "filename": "test_custom.txt",
+    "size": 29,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.0283203125,
+        "dense": false,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "native": {
+        "success": false,
+        "error": "UnprocessableEntityError\nStatus code: 422\nBody: {\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"body\",\n        \"text\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": null\n    }\n  ]\n}"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T10:43:18.744Z",
+    "filename": "test_native.txt",
+    "size": 29,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": "forced-native"
+    },
+    "outcomes": {
+      "native": {
+        "success": false,
+        "error": "UnprocessableEntityError\nStatus code: 422\nBody: {\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"body\",\n        \"text\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": null\n    }\n  ]\n}"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T10:43:19.155Z",
+    "filename": "test_prompt.txt",
+    "size": 33,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.0322265625,
+        "dense": false,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "native": {
+        "success": false,
+        "error": "UnprocessableEntityError\nStatus code: 422\nBody: {\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"body\",\n        \"text\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": null\n    }\n  ]\n}"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T10:43:19.172Z",
+    "filename": "test_custom.txt",
+    "size": 29,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": "forced-custom"
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 1
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T10:45:57.425Z",
+    "filename": "test_native.txt",
+    "size": 29,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": "forced-native"
+    },
+    "outcomes": {
+      "native": {
+        "success": true,
+        "id": "k0r7g4ULdNy2BJo7bvPI",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T10:45:57.486Z",
+    "filename": "test_prompt.txt",
+    "size": 33,
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": false,
+      "storeCustom": false,
+      "reason": "forced-prompt"
+    },
+    "outcomes": {
+      "promptInjected": true
+    }
+  },
+  {
+    "ts": "2026-02-11T10:45:57.519Z",
+    "filename": "test_custom.txt",
+    "size": 29,
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": "forced-custom"
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 1
+      }
+    }
+  }
+]

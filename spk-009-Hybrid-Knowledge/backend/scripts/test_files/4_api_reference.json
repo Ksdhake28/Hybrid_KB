@@ -1,0 +1,52 @@
+{
+    "api": "ElevenLabs Conversational AI",
+    "version": "v1",
+    "baseUrl": "https://api.elevenlabs.io/v1",
+    "endpoints": [
+        {
+            "method": "POST",
+            "path": "/convai/knowledge-base/text",
+            "description": "Create a text document in the knowledge base",
+            "params": {
+                "name": "string (required) — display name of the document",
+                "text": "string (required) — full text content to store"
+            },
+            "response": {
+                "id": "string — unique document identifier",
+                "name": "string — document name"
+            }
+        },
+        {
+            "method": "GET",
+            "path": "/convai/knowledge-base",
+            "description": "List all documents in the knowledge base",
+            "params": {},
+            "response": {
+                "documents": "array of document objects"
+            }
+        },
+        {
+            "method": "DELETE",
+            "path": "/convai/knowledge-base/{id}",
+            "description": "Delete a document from the knowledge base",
+            "params": {
+                "id": "string (required) — document ID"
+            },
+            "response": {
+                "success": "boolean"
+            }
+        }
+    ],
+    "authentication": {
+        "type": "API Key",
+        "header": "xi-api-key",
+        "scopes_required": [
+            "convai_read",
+            "convai_write"
+        ]
+    },
+    "rateLimits": {
+        "requests_per_minute": 100,
+        "max_document_size_mb": 50
+    }
+}

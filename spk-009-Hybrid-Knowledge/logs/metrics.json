@@ -1,0 +1,801 @@
+[
+  {
+    "ts": "2026-02-11T11:04:41.689Z",
+    "filename": "test_chunking.txt",
+    "size": 239,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 239,
+      "totalChunks": 1,
+      "avgChunkSize": 239,
+      "minChunkSize": 239,
+      "maxChunkSize": 239,
+      "chunkSizeConfig": 1200,
+      "overlapConfig": 200,
+      "estimatedTokens": 60
+    },
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.2333984375,
+        "dense": true,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "promptCacheStats": {
+        "entries": 1,
+        "totalChars": 239,
+        "maxChars": 60000
+      },
+      "native": {
+        "success": true,
+        "id": "7qofBgZV2Ojbs9WTS1Ef",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T11:06:24.575Z",
+    "filename": "test_custom.txt",
+    "size": 79,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 79,
+      "totalChunks": 1,
+      "avgChunkSize": 79,
+      "minChunkSize": 79,
+      "maxChunkSize": 79,
+      "chunkSizeConfig": 1200,
+      "overlapConfig": 200,
+      "estimatedTokens": 20
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": "forced-custom"
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 1
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T11:13:53.306Z",
+    "filename": "document6_loan_exceptions.txt",
+    "size": 1262,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 1262,
+      "totalChunks": 5,
+      "avgChunkSize": 252,
+      "minChunkSize": 26,
+      "maxChunkSize": 975,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 316
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": "forced-native"
+    },
+    "outcomes": {
+      "native": {
+        "success": true,
+        "id": "lvP65h2UHRMZJgb9wyD5",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T11:14:19.773Z",
+    "filename": "document6_loan_exceptions.txt",
+    "size": 1262,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 1262,
+      "totalChunks": 5,
+      "avgChunkSize": 252,
+      "minChunkSize": 26,
+      "maxChunkSize": 975,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 316
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": "forced-native"
+    },
+    "outcomes": {
+      "native": {
+        "success": true,
+        "id": "XliSTZOeGd2uigrmKiJS",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T11:14:57.977Z",
+    "filename": "document6_loan_exceptions.txt",
+    "size": 1262,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 1262,
+      "totalChunks": 5,
+      "avgChunkSize": 252,
+      "minChunkSize": 26,
+      "maxChunkSize": 975,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 316
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": "forced-native"
+    },
+    "outcomes": {
+      "native": {
+        "success": true,
+        "id": "1gd2tgQDimB3ymogENj6",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T11:14:58.524Z",
+    "filename": "document1_leave_policy.txt",
+    "size": 206,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 206,
+      "totalChunks": 1,
+      "avgChunkSize": 206,
+      "minChunkSize": 206,
+      "maxChunkSize": 206,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 52
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": "forced-native"
+    },
+    "outcomes": {
+      "native": {
+        "success": true,
+        "id": "bpJXfGcasuf4B9XeHsXq",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T11:31:37.807Z",
+    "filename": "test_policy.txt",
+    "size": 266,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 266,
+      "totalChunks": 1,
+      "avgChunkSize": 266,
+      "minChunkSize": 266,
+      "maxChunkSize": 266,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 67
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": "forced-native"
+    },
+    "outcomes": {
+      "native": {
+        "success": true,
+        "id": "IXODx6JR7LwgDE5aKwm3",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T11:31:38.315Z",
+    "filename": "test_table.csv",
+    "size": 186,
+    "mimetype": "text/csv",
+    "chunkingMetrics": {
+      "totalChars": 186,
+      "totalChunks": 1,
+      "avgChunkSize": 186,
+      "minChunkSize": 186,
+      "maxChunkSize": 186,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 47
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": "forced-native"
+    },
+    "outcomes": {
+      "native": {
+        "success": true,
+        "id": "ctuoxIXQLJst43pHLUZS",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T11:31:38.337Z",
+    "filename": "test_policy.txt",
+    "size": 266,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 266,
+      "totalChunks": 1,
+      "avgChunkSize": 266,
+      "minChunkSize": 266,
+      "maxChunkSize": 266,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 67
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": "forced-custom"
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 1
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T11:32:41.609Z",
+    "filename": "test_policy.txt",
+    "size": 266,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 266,
+      "totalChunks": 1,
+      "avgChunkSize": 266,
+      "minChunkSize": 266,
+      "maxChunkSize": 266,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 67
+    },
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.259765625,
+        "dense": true,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "promptCacheStats": {
+        "entries": 1,
+        "totalChars": 266,
+        "maxChars": 60000
+      },
+      "native": {
+        "success": true,
+        "id": "YUvDUCxPZHyUcF2QfQgz",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T11:32:41.642Z",
+    "filename": "test_table.csv",
+    "size": 186,
+    "mimetype": "text/csv",
+    "chunkingMetrics": {
+      "totalChars": 186,
+      "totalChunks": 1,
+      "avgChunkSize": 186,
+      "minChunkSize": 186,
+      "maxChunkSize": 186,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 47
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 0.181640625,
+        "dense": false,
+        "tabley": true,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 1
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:08:48.397Z",
+    "filename": "1_company_policy.txt",
+    "size": 1422,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 1420,
+      "totalChunks": 2,
+      "avgChunkSize": 710,
+      "minChunkSize": 620,
+      "maxChunkSize": 1000,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 355
+    },
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 1.388671875,
+        "dense": true,
+        "tabley": true,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "promptCacheStats": {
+        "entries": 2,
+        "totalChars": 1686,
+        "maxChars": 60000
+      },
+      "custom": {
+        "stored": 2
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:08:48.410Z",
+    "filename": "3_meeting_notes.txt",
+    "size": 562,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 560,
+      "totalChunks": 6,
+      "avgChunkSize": 93,
+      "minChunkSize": 18,
+      "maxChunkSize": 177,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 140
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 0.548828125,
+        "dense": false,
+        "tabley": true,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 6
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:08:49.003Z",
+    "filename": "4_api_reference.json",
+    "size": 1633,
+    "mimetype": "application/json",
+    "chunkingMetrics": {
+      "totalChars": 1318,
+      "totalChunks": 2,
+      "avgChunkSize": 659,
+      "minChunkSize": 518,
+      "maxChunkSize": 1000,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 330
+    },
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 1.5947265625,
+        "dense": true,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "promptCacheStats": {
+        "entries": 3,
+        "totalChars": 3004,
+        "maxChars": 60000
+      },
+      "native": {
+        "success": true,
+        "id": "vabQykDDxtVcDAShw5jj",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:08:49.013Z",
+    "filename": "5_product_comparison.md",
+    "size": 1664,
+    "mimetype": "application/octet-stream",
+    "chunkingMetrics": {
+      "totalChars": 1664,
+      "totalChunks": 7,
+      "avgChunkSize": 238,
+      "minChunkSize": 22,
+      "maxChunkSize": 877,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 416
+    },
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 1.625,
+        "dense": true,
+        "tabley": true,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "promptCacheStats": {
+        "entries": 4,
+        "totalChars": 4668,
+        "maxChars": 60000
+      },
+      "custom": {
+        "stored": 7
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:08:49.620Z",
+    "filename": "6_agent_instructions.txt",
+    "size": 1675,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 1673,
+      "totalChunks": 6,
+      "avgChunkSize": 279,
+      "minChunkSize": 151,
+      "maxChunkSize": 381,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 418
+    },
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 1.6357421875,
+        "dense": true,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "promptCacheStats": {
+        "entries": 5,
+        "totalChars": 6341,
+        "maxChars": 60000
+      },
+      "native": {
+        "success": true,
+        "id": "bwbRPSq3jr4PCYl0VG0j",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:16:54.705Z",
+    "filename": "3_meeting_notes.txt",
+    "size": 562,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 560,
+      "totalChunks": 6,
+      "avgChunkSize": 93,
+      "minChunkSize": 18,
+      "maxChunkSize": 177,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 140
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 0.548828125,
+        "dense": false,
+        "tabley": true,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 6
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:17:14.649Z",
+    "filename": "3_meeting_notes.txt",
+    "size": 562,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 560,
+      "totalChunks": 6,
+      "avgChunkSize": 93,
+      "minChunkSize": 18,
+      "maxChunkSize": 177,
+      "chunkSizeConfig": 1000,
+      "overlapConfig": 200,
+      "estimatedTokens": 140
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": false,
+      "storeCustom": true,
+      "reason": {
+        "sizeKB": 0.548828125,
+        "dense": false,
+        "tabley": true,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "custom": {
+        "stored": 6
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:17:57.096Z",
+    "filename": "3_meeting_notes.txt",
+    "size": 562,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 560,
+      "totalChunks": 6,
+      "avgChunkSize": 93,
+      "minChunkSize": 18,
+      "maxChunkSize": 177,
+      "chunkSizeConfig": 1200,
+      "overlapConfig": 200,
+      "estimatedTokens": 140
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.548828125,
+        "dense": false,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "native": {
+        "success": true,
+        "id": "1LQgXy58ixh0WeB4Zvvv",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:19:25.426Z",
+    "filename": "3_meeting_notes.txt",
+    "size": 562,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 560,
+      "totalChunks": 6,
+      "avgChunkSize": 93,
+      "minChunkSize": 18,
+      "maxChunkSize": 177,
+      "chunkSizeConfig": 1200,
+      "overlapConfig": 200,
+      "estimatedTokens": 140
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 0.548828125,
+        "dense": false,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "native": {
+        "success": true,
+        "id": "RYTQNNZmQL3w7x50YeHp",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:19:26.043Z",
+    "filename": "1_company_policy.txt",
+    "size": 1422,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 1420,
+      "totalChunks": 2,
+      "avgChunkSize": 710,
+      "minChunkSize": 420,
+      "maxChunkSize": 1200,
+      "chunkSizeConfig": 1200,
+      "overlapConfig": 200,
+      "estimatedTokens": 355
+    },
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 1.388671875,
+        "dense": true,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "promptCacheStats": {
+        "entries": 1,
+        "totalChars": 1420,
+        "maxChars": 60000
+      },
+      "native": {
+        "success": true,
+        "id": "pi4OMn1aY7rwIshzyTgp",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:22:50.638Z",
+    "filename": "1_company_policy.txt",
+    "size": 1422,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 1420,
+      "totalChunks": 2,
+      "avgChunkSize": 710,
+      "minChunkSize": 420,
+      "maxChunkSize": 1200,
+      "chunkSizeConfig": 1200,
+      "overlapConfig": 200,
+      "estimatedTokens": 355
+    },
+    "heuristic": {
+      "injectToPrompt": false,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": "forced-native"
+    },
+    "outcomes": {
+      "native": {
+        "success": true,
+        "id": "agpYzN4CLaG9rKJudQq0",
+        "mode": "real-sdk"
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:23:04.731Z",
+    "filename": "1_company_policy.txt",
+    "size": 1422,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 1420,
+      "totalChunks": 2,
+      "avgChunkSize": 710,
+      "minChunkSize": 420,
+      "maxChunkSize": 1200,
+      "chunkSizeConfig": 1200,
+      "overlapConfig": 200,
+      "estimatedTokens": 355
+    },
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": false,
+      "storeCustom": false,
+      "reason": "forced-prompt"
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "promptCacheStats": {
+        "entries": 2,
+        "totalChars": 2840,
+        "maxChars": 60000
+      }
+    }
+  },
+  {
+    "ts": "2026-02-11T12:23:28.697Z",
+    "filename": "1_company_policy.txt",
+    "size": 1422,
+    "mimetype": "text/plain",
+    "chunkingMetrics": {
+      "totalChars": 1420,
+      "totalChunks": 2,
+      "avgChunkSize": 710,
+      "minChunkSize": 420,
+      "maxChunkSize": 1200,
+      "chunkSizeConfig": 1200,
+      "overlapConfig": 200,
+      "estimatedTokens": 355
+    },
+    "heuristic": {
+      "injectToPrompt": true,
+      "storeNative": true,
+      "storeCustom": false,
+      "reason": {
+        "sizeKB": 1.388671875,
+        "dense": true,
+        "tabley": false,
+        "withinLimit": true
+      }
+    },
+    "outcomes": {
+      "promptInjected": true,
+      "promptCacheStats": {
+        "entries": 3,
+        "totalChars": 4260,
+        "maxChars": 60000
+      },
+      "native": {
+        "success": true,
+        "id": "opyLVOXJUx21ZI61GJiZ",
+        "mode": "real-sdk"
+      }
+    }
+  }
+]

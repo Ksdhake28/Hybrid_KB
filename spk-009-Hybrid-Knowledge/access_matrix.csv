@@ -1,0 +1,7 @@
+role,endpoint,requires_authentication,can_view_balance,can_transfer_funds
+admin,/balance,yes,yes,yes
+admin,/transfer,yes,yes,yes
+customer,/balance,yes,yes,no
+customer,/transfer,yes,no,yes
+guest,/balance,yes,no,no
+guest,/transfer,yes,no,no

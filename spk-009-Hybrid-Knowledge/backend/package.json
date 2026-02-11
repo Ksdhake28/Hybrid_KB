@@ -1,0 +1,21 @@
+{
+  "name": "hybrid-knowledge-backend",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "^8.4.0",
+    "@fastify/multipart": "^8.1.0",
+    "axios": "^1.13.5",
+    "dotenv": "^17.2.4",
+    "elevenlabs": "^1.59.0",
+    "fastify": "^4.26.2",
+    "form-data": "^4.0.5",
+    "pdf-parse": "^1.1.1",
+    "uuid": "^9.0.1"
+  }
+}
